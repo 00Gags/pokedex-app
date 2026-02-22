@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokedex App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Pokédex</h1>
+
+    <!-- BARRA RICERCA -->
+<select id="regionSelect" onchange="filterByRegion()">
+  <option value="all">Tutte le Regioni</option>
+  <option value="kanto">Kanto</option>
+  <option value="johto">Johto</option>
+  <option value="hoenn">Hoenn</option>
+  <option value="sinnoh">Sinnoh</option>
+  <option value="unova">Unova</option>
+  <option value="kalos">Kalos</option>
+  <option value="alola">Alola</option>
+  <option value="galar">Galar</option>
+  <option value="paldea">Paldea</option>
+</select>
+    <div class="search">
+      <input type="text" id="input" placeholder="Nome o numero">
+      <button onclick="searchPokemon()">Cerca</button>
+    </div>
+
+    <!-- CARD PRINCIPALE -->
+    <div class="card" id="card">
+
+      <h2 id="name"></h2>
+      <p id="type"></p>
+
+      <img id="image" src="" alt="pokemon">
+
+      <!-- BOTTONE PREFERITI -->
+      <button id="favBtn" onclick="toggleFavorite()">
+        ❤️ Aggiungi ai preferiti
+      </button>
+
+      <!-- STATISTICHE -->
+      <div id="stats"></div>
+
+      <!-- BOTTONI NAVIGAZIONE -->
+      <div class="buttons">
+        <button onclick="prevPokemon()">◀ Indietro</button>
+        <button onclick="nextPokemon()">Avanti ▶</button>
+      </div>
+
+    </div>
+
+    <!-- LISTA PREFERITI -->
+    <div id="favoritesList" class="favorites hidden"></div>
+
+    <!-- TAB BASSO -->
+    <div class="tab">
+      <button onclick="showPokedex()">📖 Pokédex</button>
+      <button onclick="showFavorites()">⭐ Preferiti</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
